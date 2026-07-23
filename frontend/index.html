@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Embroidery Digitizer</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🧵 AI Embroidery Digitizer</h1>
+      <p class="sub">ছবি আপলোড করুন — অটোমেটিক DST / PES / JEF / EXP / VP3 এমব্রয়ডারি ফাইল পাবেন</p>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <div id="dropzone" class="dropzone">
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <p id="dropText">এখানে ছবি ড্র্যাগ করুন বা ক্লিক করে বেছে নিন</p>
+          <img id="sourcePreview" class="hidden" />
+        </div>
+
+        <div class="field">
+          <label>ছবির ধরন</label>
+          <div class="seg">
+            <button type="button" class="seg-btn active" data-mode="logo">লোগো / টেক্সট</button>
+            <button type="button" class="seg-btn" data-mode="photo">ফটোগ্রাফ</button>
+            <button type="button" class="seg-btn" data-mode="both">যেকোনো (অটো)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>আউটপুট ফরম্যাট</label>
+          <select id="formatSelect">
+            <option value="dst">DST (Tajima — সবচেয়ে বেশি সাপোর্টেড)</option>
+            <option value="pes">PES (Brother)</option>
+            <option value="jef">JEF (Janome)</option>
+            <option value="exp">EXP (Melco/Bernina)</option>
+            <option value="vp3">VP3 (Husqvarna/Pfaff)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>ডিজাইনের প্রস্থ: <span id="widthVal">100</span> mm</label>
+          <input type="range" id="widthRange" min="20" max="300" value="100" />
+        </div>
+
+        <div class="field">
+          <label>রঙের সংখ্যা: <span id="colorsVal">6</span></label>
+          <input type="range" id="colorsRange" min="2" max="16" value="6" />
+        </div>
+
+        <div class="field">
+          <label>স্টিচ ডেনসিটি (mm): <span id="densityVal">0.4</span></label>
+          <input type="range" id="densityRange" min="0.2" max="1.2" step="0.05" value="0.4" />
+        </div>
+
+        <div class="field">
+          <label>ফিল অ্যাঙ্গেল: <span id="angleVal">45</span>°</label>
+          <input type="range" id="angleRange" min="0" max="179" value="45" />
+        </div>
+
+        <button id="convertBtn" class="primary-btn" disabled>AI দিয়ে কনভার্ট করুন</button>
+        <p id="statusMsg" class="status"></p>
+      </section>
+
+      <section class="panel">
+        <h2>স্টিচ প্রিভিউ</h2>
+        <div class="preview-box">
+          <img id="stitchPreview" class="hidden" />
+          <p id="previewPlaceholder">কনভার্ট করার পর প্রিভিউ এখানে দেখাবে</p>
+        </div>
+        <div id="resultInfo" class="result-info hidden">
+          <div><strong id="stitchCount"></strong> স্টিচ</div>
+          <div><strong id="colorCount"></strong> রঙ</div>
+          <div class="swatches" id="swatches"></div>
+        </div>
+        <a id="downloadBtn" class="primary-btn download hidden" download>⬇ ফাইল ডাউনলোড করুন</a>
+      </section>
+    </main>
+
+    <footer>
+      <p>Backend API: <code id="apiUrlLabel"></code> — <a href="#" id="changeApiUrl">পরিবর্তন করুন</a></p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
